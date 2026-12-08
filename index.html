@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>№70 Кесиптик Лицей — Студенттик Дүкөн</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>№70 Кесиптик Лицей</h1>
+        <p class="subtitle">Студенттер жана мугалимдер үчүн: тез-татым, суусундук, концтовар, конспект</p>
+      </div>
+      <button id="openCartBtn" class="cart-btn" type="button">
+        Себет (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Категориялар">
+      <button class="tab active" data-category="all" type="button">Баары</button>
+      <button class="tab" data-category="drinks" type="button">Суусундуктар</button>
+      <button class="tab" data-category="fastfood" type="button">Тез-татым</button>
+      <button class="tab" data-category="stationery" type="button">Конц товарлар</button>
+      <button class="tab" data-category="notes" type="button">Конспект / Реферат</button>
+    </nav>
+
+    <section id="catalogGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Заказ себетчеси">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Сиздин заказ</h2>
+        <button id="closeCartBtn" class="icon-btn" type="button" aria-label="Жабуу">✕</button>
+      </div>
+      <ul id="cartItems" class="cart-list"></ul>
+      <div class="total-row">
+        <span>Жалпы сумма:</span>
+        <strong id="cartTotal">0 сом</strong>
+      </div>
+
+      <form id="orderForm" class="order-form">
+        <label>
+          Аты-жөнү жана группа / кабинет
+          <input type="text" id="customerName" required placeholder="Мисалы: Азамат, 2-курсу (104-каб.)" />
+        </label>
+        <label>
+          Байланыш телефону
+          <input type="tel" id="customerPhone" required placeholder="0700 000 000" />
+        </label>
+        <label>
+          Конспект / реферат темасы же кошумча эскертүү
+          <textarea id="orderNote" rows="3" placeholder="Рефераттын темасын, бет санын же жеткирүү убактысын жазыңыз..."></textarea>
+        </label>
+        <button type="submit" class="primary-btn">WhatsApp / Телефонго жөнөтүү</button>
+        <button type="button" id="sendSheetsBtn" class="secondary-btn">Google Таблицага (Sheets) сактоо</button>
+        <p id="statusMsg" class="status-msg"></p>
+      </form>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
